@@ -15,18 +15,14 @@ I wanted something simpler: intelligent sampling that automatically captures wha
 
 The setup uses three key components:
 
-```
-┌──────────────────────────┐ OTLP/HTTP ┌──────────────────┐
-│  Python App              │ ────────▶ │ OTEL Collector   │
-│  (Flask in this example) │           │  (Sidecar)       │
-└──────────────────────────┘           └──────────────────┘
-                                               │
-                                               │ AWS X-Ray API
-                                               │
-                                      ┌────────▼─────────┐
-                                      │   AWS X-Ray      │
-                                      │   Service        │
-                                      └──────────────────┘
+```mermaid
+graph TD
+    App["Python App<br/>(Flask in this example)"]
+    Collector["OTEL Collector<br/>(Sidecar)"]
+    XRay["AWS X-Ray<br/>Service"]
+    
+    App -->|OTLP/HTTP| Collector
+    Collector -->|AWS X-Ray API| XRay
 ```
 
 **Why this architecture?**
