@@ -1,6 +1,6 @@
 # Adaptive Sampling with OpenTelemetry and AWS X-Ray in Python applications
 
-When we work with telemetry in production environmentd we need to ballance between cost vs. observability trade-off. Send everything to your tracing backend and watch your AWS bill explode. Sample too aggressively and miss critical errors when you need them most.
+When we work with telemetry in production environments, we need to balance the cost vs. observability trade-off. Send everything to your tracing backend, and watch your AWS bill explode. Sample too aggressively, and you’ll miss critical errors when you need them most.
 
 The solution? Adaptive sampling with OpenTelemetry and AWS X-Ray. The idea is straightforward: capture 100% of errors (because those are the traces you actually need for debugging) while sampling normal operations at a configurable rate. This approach keeps costs manageable without sacrificing error visibility.
 
